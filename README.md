@@ -16,19 +16,27 @@ shopsphare/
     deep_agent.py
     multi_agent.py
     main.py
+    demo_app.py
+    api.py
+    guardrails.py
   tests/
     test_shopsphere.py
   requirements.txt
+  pyproject.toml
 ```
 
 ## Setup
 
+From the **repository root** (`shopsphare/`):
+
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -e .
 ```
+
+The editable install (`pip install -e .`) puts `shopsphere` on your Python path so `python -m shopsphere...` and `uvicorn shopsphere.api:app` work from the repo root. If you skip it, set `PYTHONPATH=src` for those commands (see below).
 
 ## Environment variables
 
@@ -44,28 +52,46 @@ GOOGLE_API_KEY=your_google_api_key_here
 
 ## Run full assignment demo
 
+From the repository root, with the venv activated:
+
 ```bash
 python -m shopsphere.main
 ```
 
-## Run frontend demo (Streamlit)
+If you did **not** run `pip install -e .`, use:
 
 ```bash
-streamlit run src/shopsphere/demo_app.py
+PYTHONPATH=src python -m shopsphere.main
+```
+
+(On Windows PowerShell: `$env:PYTHONPATH="src"; python -m shopsphere.main`)
+
+## Run frontend demo (Streamlit)
+
+From the repository root (path is relative to that directory):
+
+```bash
+python -m streamlit run src/shopsphere/demo_app.py
 ```
 
 ## Run as real-time app (API + UI)
 
-Start backend API:
+Start backend API from the repository root:
 
 ```bash
 uvicorn shopsphere.api:app --reload
 ```
 
-Start Streamlit UI (new terminal):
+Without `pip install -e .`:
 
 ```bash
-streamlit run src/shopsphere/demo_app.py
+PYTHONPATH=src uvicorn shopsphere.api:app --reload
+```
+
+Start Streamlit UI in a **second** terminal (same cwd):
+
+```bash
+python -m streamlit run src/shopsphere/demo_app.py
 ```
 
 This gives you a real-time chat interface with:
@@ -76,8 +102,16 @@ This gives you a real-time chat interface with:
 
 ## Run tests
 
+From the repository root:
+
 ```bash
 pytest -q
+```
+
+If you skipped `pip install -e .`, run:
+
+```bash
+PYTHONPATH=src pytest -q
 ```
 
 ## Coverage against Q2 objectives
